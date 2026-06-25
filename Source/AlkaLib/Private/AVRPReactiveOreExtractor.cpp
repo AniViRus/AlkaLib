@@ -58,7 +58,7 @@ void AAVRPReactiveOreExtractor::Factory_Tick(float dt)
     //Grab Items into input inventory
     FInventoryItem item;
     float offset;
-    while (mInputInventoryConnection->Factory_GrabOutput(item, offset, mCachedCatalystItemClass)) 
+    while (mInputInventory->HasEnoughSpaceForItem(FInventoryItem(mCachedCatalystItemClass)) && mInputInventoryConnection->Factory_GrabOutput(item, offset, mCachedCatalystItemClass))
     {
         mInputInventory->AddItem(item);
     }
